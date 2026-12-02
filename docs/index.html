@@ -3,122 +3,148 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b0d12" />
-    <meta name="description" content="NowPlaying Visuals — a quiet companion for synchronized lyrics, album art, and custom layouts." />
-    <title>NowPlaying Visuals — Music, in view</title>
+    <meta name="theme-color" content="#11120f" />
+    <meta name="description" content="NowPlaying Visuals puts synchronized lyrics, album art, and a custom music display on your Windows desktop or Android phone." />
+    <title>NowPlaying Visuals — Let the song show</title>
     <link rel="icon" href="./assets/icon.png" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <header class="site-header shell">
-      <a class="brand" href="#top"><img src="./assets/icon.png" alt="" /><span>NowPlaying Visuals</span></a>
+    <header class="site-header shell" id="top">
+      <a class="brand" href="#top" aria-label="NowPlaying Visuals home">
+        <img src="./assets/icon.png" alt="" />
+        <span>NowPlaying <span class="brand-light">Visuals</span></span>
+      </a>
       <nav aria-label="Main navigation">
         <a href="#features">Features</a>
-        <a href="#studio">Studio</a>
-        <a href="https://github.com/gabewinstead/SpxtifyMediaVisuals" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a href="#make-it-yours">Make it yours</a>
+        <a href="#android">Android</a>
+        <a class="nav-github" href="https://github.com/gabewinstead/SpxtifyMediaVisuals" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
+      <a class="header-download download-link" href="https://github.com/gabewinstead/SpxtifyMediaVisuals/releases/latest" target="_blank" rel="noreferrer">Download <span aria-hidden="true">↓</span></a>
     </header>
 
-    <main id="top">
-      <section class="hero shell">
+    <main>
+      <section class="hero shell" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="kicker">A small window for a big feeling</p>
-          <h1>Keep the song<br /><em>in view.</em></h1>
-          <p class="lede">Synchronized lyrics, album-art atmosphere, and a layout that fits your desktop — without opening another full-size player.</p>
-          <div class="actions">
-            <a class="button primary download-link" href="https://github.com/gabewinstead/SpxtifyMediaVisuals/releases/latest" target="_blank" rel="noreferrer">Download for Windows <span>↓</span></a>
-            <a class="button android-download-link" href="https://github.com/gabewinstead/SpxtifyMediaVisuals/releases/latest" target="_blank" rel="noreferrer">Get Android APK <span>↓</span></a>
-            <a class="button" href="#features">See what’s new <span>↓</span></a>
+          <p class="eyebrow"><span class="status-dot"></span> A music companion for Windows and Android</p>
+          <div class="rust-badge">
+            <img src="./assets/ferris.webp" alt="" />
+            <span>Made in Rust</span>
           </div>
-          <p class="fine-print"><span class="release-label">Latest release</span> · Windows 10/11 + Android · No account required</p>
+          <h1 id="hero-title">Let the song<br />show <span>you.</span></h1>
+          <p class="hero-description">Lyrics in time with the music. Artwork that sets the mood. A little space on your screen that feels like yours.</p>
+          <div class="hero-actions">
+            <a class="button button-primary download-link" href="https://github.com/gabewinstead/SpxtifyMediaVisuals/releases/latest">Download for Windows <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary android-download-link" href="https://github.com/gabewinstead/SpxtifyMediaVisuals/releases/latest">Get Android APK <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="release-note"><span class="release-label">Latest release</span><span class="note-divider"></span>Free · No account required</p>
         </div>
-        <div class="app-preview" id="preview" aria-label="NowPlaying Visuals preview">
-          <img src="./assets/preview.png" alt="NowPlaying Visuals showing synchronized lyrics and album artwork" />
-          <div class="preview-caption"><span>Now Playing</span><strong>Runs quietly beside everything else.</strong></div>
+        <div class="pixel-equalizer" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <figure class="hero-shot">
+          <div class="shot-frame">
+            <img src="./assets/preview.png" alt="NowPlaying Visuals displaying synchronized Japanese lyrics and album artwork on a desktop" />
+          </div>
+          <figcaption><span>NOWPLAYING VISUALS</span><span>Lyrics, art, and the track that’s playing.</span></figcaption>
+        </figure>
+      </section>
+
+      <section class="platform-strip shell" aria-label="Available platforms and features">
+        <span class="strip-label">Made for the moment</span>
+        <span><b>01</b> Windows desktop</span>
+        <span><b>02</b> Android phone</span>
+        <span><b>03</b> Your own layout</span>
+        <span><b>04</b> Local preferences</span>
+      </section>
+
+      <section class="feature-section shell" id="features">
+        <div class="section-heading">
+          <p class="eyebrow">A better view of what’s playing</p>
+          <h2>All about the<br /><span>current song.</span></h2>
+        </div>
+        <div class="feature-list">
+          <article class="feature-row">
+            <span class="feature-index">01</span>
+            <div><h3>Lyrics that keep time</h3><p>Follow along as lines change with playback. If a track skips or Spotify reconnects, the display catches up.</p></div>
+            <span class="feature-mark" aria-hidden="true">↗</span>
+          </article>
+          <article class="feature-row">
+            <span class="feature-index">02</span>
+            <div><h3>A little atmosphere</h3><p>Let the album art set the colors, or use the HSL sliders to make a theme of your own.</p></div>
+            <span class="feature-mark" aria-hidden="true">↗</span>
+          </article>
+          <article class="feature-row">
+            <span class="feature-index">03</span>
+            <div><h3>Your screen, arranged your way</h3><p>Move and resize lyrics, artwork, track details, a clock, and more. Save layouts on your device.</p></div>
+            <span class="feature-mark" aria-hidden="true">↗</span>
+          </article>
         </div>
       </section>
 
-      <section class="signal shell" aria-label="Product highlights">
-        <span>Windows SMTC</span><i></i><span>LRCLIB lyrics</span><i></i><span>Local preferences</span><i></i><span>Optional always-on-top</span>
-      </section>
-
-      <section class="section shell" id="android">
-        <div class="section-intro">
-          <p class="kicker">Now on Android</p>
-          <h2>Your music,<br /><em>on the move.</em></h2>
-          <p>Use the phone visualizer with touch-friendly layouts, Spotify media access, and Android Auto media controls.</p>
-        </div>
-        <div class="feature-grid">
-          <article><span>APK</span><h3>Free direct download</h3><p>Install the latest Android build from GitHub Releases without a paid app-store account.</p></article>
-          <article><span>AUTO</span><h3>Car-ready controls</h3><p>Android Auto can show artwork, title, artist, progress, and safe playback controls.</p></article>
-        </div>
-      </section>
-
-      <section class="section shell" id="android-install">
-        <div class="section-intro">
-          <p class="kicker">Android setup</p>
-          <h2>Install in<br /><em>three steps.</em></h2>
-          <p>The APK is free to download directly from GitHub. No Play Store account is required.</p>
-        </div>
-        <div class="feature-grid">
-          <article><span>01</span><h3>Download the APK</h3><p>Tap <strong>Get Android APK</strong> above and choose the file ending in <code>.apk</code>.</p></article>
-          <article><span>02</span><h3>Allow this source</h3><p>If Android asks, enable <strong>Allow from this source</strong> for your browser or file manager, then return and install.</p></article>
-          <article><span>03</span><h3>Enable music access</h3><p>Open the app, choose <strong>Enable Spotify access</strong>, allow notification access, and return to the app.</p></article>
-          <article><span>TIP</span><h3>Android Auto</h3><p>Connect your phone, open the media-source picker, and select NowPlaying Visuals. Driving mode shows safe media controls, not the full visualizer.</p></article>
-        </div>
-      </section>
-
-      <section class="section shell" id="features">
-        <div class="section-intro">
-          <p class="kicker">What it does</p>
-          <h2>Less player.<br /><em>More presence.</em></h2>
-          <p>It reads the music already playing and turns it into a focused visual layer you can make your own.</p>
-        </div>
-        <div class="feature-grid">
-          <article><span>01</span><h3>Lyrics that follow</h3><p>Time-synced lyrics update with the current track and recover when Spotify reconnects.</p></article>
-          <article><span>02</span><h3>Color from the music</h3><p>Album art shapes the atmosphere, or use your own theme with precise HSL sliders.</p></article>
-          <article><span>03</span><h3>A canvas you control</h3><p>Drag, resize, and save layouts for lyrics, cover art, title, status, clock, and more.</p></article>
-          <article><span>04</span><h3>Light on the desktop</h3><p>A native Rust backend keeps media updates responsive without becoming another heavy player.</p></article>
-        </div>
-      </section>
-
-      <section class="studio shell" id="studio">
-        <div class="studio-visual">
-          <div class="studio-window">
-            <div class="studio-toolbar"><span></span><b>Custom layout</b><em>Save layout</em></div>
-            <div class="studio-canvas">
-              <div class="studio-cover"></div>
-              <div class="studio-title"><b>Title and artist</b><small>Resize the content with the box</small></div>
-              <div class="studio-lyrics"><small>LYRICS</small><strong>Make it yours,<br />one widget at a time.</strong></div>
-              <div class="studio-clock">10:42</div>
+      <section class="customize-section" id="make-it-yours">
+        <div class="customize-inner shell">
+          <div class="customize-heading">
+            <div>
+              <p class="eyebrow">Tweak it until it feels right</p>
+              <h2>Make room<br />for <span>your taste.</span></h2>
             </div>
+            <p>Pick a color. Shift things around. Save a setup for next time. Your themes and layouts stay right on your device.</p>
+          </div>
+          <div class="showcase-grid">
+            <figure class="showcase-card showcase-layout">
+              <img src="./assets/layout.png" alt="Custom layout editor with draggable lyrics, artwork, clock, and title widgets" loading="lazy" />
+              <figcaption><span>THE LAYOUT EDITOR</span><span>Put every piece where you want it.</span></figcaption>
+            </figure>
+            <figure class="showcase-card showcase-theme">
+              <img src="./assets/theme.png" alt="Custom theme editor with hue, saturation, lightness, and style sliders" loading="lazy" />
+              <figcaption><span>YOUR OWN COLORS</span><span>Fine-tune a theme, then save it.</span></figcaption>
+            </figure>
           </div>
         </div>
-        <div class="studio-copy">
-          <p class="kicker">Theme & layout studio</p>
-          <h2>Your screen,<br /><em>your rules.</em></h2>
-          <p>Name and save custom themes locally. Build a layout around the way you listen, then keep it ready for next time.</p>
-          <ul><li>HSL sliders for accent, background, and text</li><li>Resizable widgets with content that scales</li><li>Saved locally — no account, no sync service</li></ul>
+      </section>
+
+      <section class="android-section shell" id="android">
+        <div class="android-copy">
+          <p class="eyebrow"><span class="android-mark" aria-hidden="true">A</span> Take it with you</p>
+          <h2>Your music<br />goes <span>mobile.</span></h2>
+          <p>Use touch-friendly controls and layouts on Android. Connect media access to see what’s playing, then bring safe playback controls to Android Auto.</p>
+          <a class="text-link android-download-link" href="https://github.com/gabewinstead/SpxtifyMediaVisuals/releases/latest">Get the Android APK <span aria-hidden="true">↗</span></a>
+          <p class="android-footnote">Free direct download. Android may ask you to allow installs from your browser.</p>
+        </div>
+        <div class="install-card">
+          <p class="install-title">UP AND RUNNING</p>
+          <ol>
+            <li><span>1</span><div><strong>Download the APK</strong><p>Tap the download link and open the file.</p></div></li>
+            <li><span>2</span><div><strong>Allow the install</strong><p>If prompted, allow your browser to install apps.</p></div></li>
+            <li><span>3</span><div><strong>Connect your music</strong><p>Open the app and enable media notification access.</p></div></li>
+          </ol>
+          <p class="auto-note"><strong>Android Auto</strong> Shows driving-safe media info and controls—not the full visualizer.</p>
         </div>
       </section>
 
-      <section class="quiet shell">
-        <div><p class="kicker">Built for real desktop use</p><h2>Quietly automatic.</h2></div>
-        <p>Spotify changes, sleep and resume, missed media events, and reconnects are handled in the background. Your window stays focused on the song.</p>
-      </section>
-
-      <section class="download shell" id="download">
-        <p class="kicker">Ready when you are</p>
-        <h2>Make space for<br /><em>the music.</em></h2>
-        <a class="button primary download-link" href="https://github.com/gabewinstead/SpxtifyMediaVisuals/releases/latest" target="_blank" rel="noreferrer">Get the latest release <span>↓</span></a>
-        <p class="download-state" role="status" aria-live="polite"></p>
+      <section class="closing-section">
+        <div class="closing-inner shell">
+          <p class="eyebrow">Small, focused, and yours</p>
+          <h2>Keep the song<br />close by.</h2>
+          <div class="closing-actions">
+            <a class="button button-primary download-link" href="https://github.com/gabewinstead/SpxtifyMediaVisuals/releases/latest">Download for Windows <span aria-hidden="true">↓</span></a>
+            <a class="button button-dark android-download-link" href="https://github.com/gabewinstead/SpxtifyMediaVisuals/releases/latest">Get Android APK <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="download-state" role="status" aria-live="polite"></p>
+        </div>
       </section>
     </main>
 
     <footer class="site-footer shell">
-      <a class="brand" href="#top"><img src="./assets/icon.png" alt="" /><span>NowPlaying Visuals</span></a>
-      <p>Local-first, private, and built in Rust. Not affiliated with Spotify.</p>
-      <a href="https://github.com/gabewinstead/SpxtifyMediaVisuals/issues" target="_blank" rel="noreferrer">Send feedback ↗</a>
+      <a class="brand" href="#top"><img src="./assets/icon.png" alt="" /><span>NowPlaying <span class="brand-light">Visuals</span></span></a>
+      <p>Independent project · Not affiliated with Spotify.</p>
+      <div class="footer-links">
+        <a href="https://github.com/gabewinstead/SpxtifyMediaVisuals" target="_blank" rel="noreferrer">Source <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/gabewinstead/SpxtifyMediaVisuals/issues" target="_blank" rel="noreferrer">Feedback <span aria-hidden="true">↗</span></a>
+      </div>
     </footer>
     <script type="module" src="./main.js"></script>
   </body>
