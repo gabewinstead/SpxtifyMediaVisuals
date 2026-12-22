@@ -53,11 +53,15 @@ export function CustomCanvas({ widgets, data, editing = false, onChange }: Props
     if (!editing || !onChange || event.button !== 0) return
     event.preventDefault()
     event.stopPropagation()
-    const rect = canvasRef.current?.getBoundingClientRect()
-    if (!rect || rect.width === 0 || rect.height === 0) return
+    const canvas = canvasRef.current
+    const rect = canvas?.getBoundingClientRect()
+    if (!canvas || !rect || rect.width === 0 || rect.height === 0) return
 
     setSelected(widget.id)
-    event.currentTarget.setPointerCapture?.(event.pointerId)
+    // React clears event.currentTarget once this handler returns, and bringing the widget to the front moves
+    // its element, so the pointer is captured on the canvas, which stays put for the whole drag
+    const { pointerId } = event
+    canvas.setPointerCapture?.(pointerId)
     onChange([...widgetsRef.current.filter((item) => item.id !== widget.id), widget]) // bring to front
     stopDrag.current?.()
 
@@ -78,10 +82,8 @@ export function CustomCanvas({ widgets, data, editing = false, onChange }: Props
       window.removeEventListener('pointermove', move)
       window.removeEventListener('pointerup', stop)
       window.removeEventListener('pointercancel', stop)
-      if (event.currentTarget.hasPointerCapture?.(event.pointerId)) {
-        event.currentTarget.releasePointerCapture?.(event.pointerId)
-      }
       stopDrag.current = null
+      if (canvas.hasPointerCapture?.(pointerId)) canvas.releasePointerCapture(pointerId)
     }
     stopDrag.current = stop
     window.addEventListener('pointermove', move)

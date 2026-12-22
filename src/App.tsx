@@ -11,6 +11,7 @@ import { ProgressBar } from './components/ProgressBar'
 import { parseLrc, type LyricLine } from './utils/lrcParser'
 import { extractDominantColor } from './utils/colorExtract'
 import { fetchArtwork } from './utils/artwork'
+import { fetchLyrics } from './utils/lyricsApi'
 import { useActiveLyricIndex, usePlaybackClock, useSmoothedPosition } from './hooks/usePlayback'
 import { CustomCanvas } from './components/CustomCanvas'
 import { LayoutEditor } from './components/LayoutEditor'
@@ -88,39 +89,6 @@ function parseLyricsPayload(payload: LyricsPayload, duration = 0): LyricLine[] {
 function formatBytes(bytes: number): string {
   if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
-}
-
-async function fetchLyricsDirect(artist: string, title: string, signal: AbortSignal): Promise<string> {
-  try {
-    const url = `https://lrclib.net/api/search?track_name=${encodeURIComponent(title)}&artist_name=${encodeURIComponent(artist)}`
-    const resp = await fetch(url, { signal })
-    if (resp.ok) {
-      const data = await resp.json()
-      if (Array.isArray(data)) {
-        for (const item of data) {
-          if (item.syncedLyrics) return item.syncedLyrics
-        }
-        for (const item of data) {
-          if (item.plainLyrics) return item.plainLyrics
-        }
-      }
-    }
-  } catch (error) {
-    if (signal.aborted) return ''
-    console.warn('LRCLIB fetch failed:', error)
-  }
-  try {
-    const url2 = `https://api.qobuzify.app/v2/track?name=${encodeURIComponent(title)}&artist=${encodeURIComponent(artist)}`
-    const resp2 = await fetch(url2, { signal })
-    if (resp2.ok) {
-      const data2 = await resp2.json()
-      if (data2.syncedLyrics) return data2.syncedLyrics
-      if (data2.lyrics) return data2.lyrics
-    }
-  } catch (error) {
-    if (!signal.aborted) console.warn('Qobuzify fetch failed:', error)
-  }
-  return ''
 }
 
 /** Applies a patch to the track, returning the same object when nothing changed so polling doesn't cause re-renders. */
@@ -266,8 +234,8 @@ export default function App() {
 
     const applyTrack = (payload: TrackPayload) => {
       if (!payload.title?.trim()) return
+      // The lyrics effect owns the loading state: this event also repeats for late covers of the same song
       setTrack((current) => mergeTrack(current, payload))
-      setLyricsLoading(true)
     }
 
     Promise.all([
@@ -365,7 +333,9 @@ export default function App() {
         await new Promise((resolve) => window.setTimeout(resolve, 100))
       }
       if (!active) return
-      const lyrics = await fetchLyricsDirect(track.artist, track.title, controller.signal)
+      const lyrics = await fetchLyrics({
+        artist: track.artist, title: track.title, album: albumRef.current, duration: durationRef.current,
+      }, controller.signal)
       if (!active) return
       setLines(parseLyricsPayload(lyrics, durationRef.current))
       setLyricsLoading(false)
@@ -474,9 +444,7 @@ export default function App() {
     }
     const custom = customThemes.find((item) => item.id === id)
     if (custom) {
-      setThemeDraft(custom)
-      const built = buildCustomTheme(custom, layoutStyle)
-      setTheme(built)
+      applyTheme(buildCustomTheme(custom, layoutStyle))
       return
     }
     const extraPreset = extraThemePresets[id]
@@ -543,7 +511,7 @@ export default function App() {
     customLayoutsRef.current = next
     setCustomLayouts(next)
     saveCustomLayouts(next)
-    setLayoutStyle(saved.id)
+    selectLayout(saved.id) // also saves the choice, so it survives a restart
     setLayoutDraft(null)
     setEditingLayout(false)
   }
@@ -637,17 +605,13 @@ export default function App() {
       <ThemeStudio
         draft={themeDraft}
         isNew={!customThemes.some((item) => item.id === themeDraft.id)}
-        onChange={(draft) => {
-          setThemeDraft(draft)
-          setTheme(buildCustomTheme(draft, layoutStyle))
-        }}
+        onChange={setThemeDraft}
         onSave={() => {
           const next = [...customThemes.filter((item) => item.id !== themeDraft.id), themeDraft]
           setCustomThemes(next)
           saveCustomThemes(next)
-          setThemeDraft(themeDraft)
-          const built = buildCustomTheme(themeDraft, layoutStyle)
-          setTheme(built)
+          applyTheme(buildCustomTheme(themeDraft, layoutStyle))
+          setThemeDraft(null)
           setEditingTheme(false)
         }}
         onCancel={() => {
@@ -737,8 +701,11 @@ export default function App() {
           </label>
 
           <button onClick={openNewTheme}>＋ New theme</button>
-          {themeDraft && customThemes.some((item) => item.id === themeDraft.id) && (
-            <button onClick={() => setEditingTheme(true)}>Edit theme</button>
+          {savedCustom && (
+            <button onClick={() => {
+              setThemeDraft(savedCustom)
+              setEditingTheme(true)
+            }}>Edit theme</button>
           )}
 
           <label className="settings-field">
