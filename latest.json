@@ -1,11 +1,11 @@
 {
+  "notes": "See the GitHub release notes.",
+  "pub_date": "2026-12-22T08:00:58Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://github.com/gabewinstead/SpxtifyMediaVisuals/releases/download/v3.5.5/NowPlaying.Visuals_3.5.5_x64-setup.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTcGZzNDF1Zmk1VTI5clBwait4SElVNWJQTFQrWVNRam5qT3hpTVF4Q0JoT1FhTDBjRGhzNHF1SUt3THQrQkxBNjJjWU9aOXRVMGVCOFlwb0ZoT29hSitxTEhFRFBzRUFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzkzNzMzMDI1CWZpbGU6Tm93UGxheWluZyBWaXN1YWxzXzMuNS41X3g2NC1zZXR1cC5leGUJdmVyc2lvbjozLjUuNQpnaGtETDFzMU9XZXRwa0VYdUM5ZUJoNEtnVmh2amttbm9MdWZSOGZoMHdwOU5vSWdSWDMyQWFjMzdmcHZMYWJVWHlnOEpBem0wVDhNNDdmTEt4bThEdz09Cg=="
+      "url": "https://github.com/gabewinstead/SpxtifyMediaVisuals/releases/download/v3.5.6/NowPlaying.Visuals_3.5.6_x64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTcGZzNDF1Zmk1VTNLVTdIUkM1VUNHclk2MTNuT2lFM3JERUduWWZBZXFkZmFDZmpTU0l5RkxiRVdRTmdXZUsxRmhtcHFUaEJlVlM1SldiK1lCV3E2M3FQNWtERHZodXdvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTI2NDQyCWZpbGU6Tm93UGxheWluZyBWaXN1YWxzXzMuNS42X3g2NC1zZXR1cC5leGUJdmVyc2lvbjozLjUuNgpnemVmaEdQSEo0WmZ1ektad2ZsTVBseE54VGQ1NklsYUNIZ3hYUkZsa25DTXYrWCs0Y2w2VXI3dmVvSmg0OERtcDh1c0dMYkE3ckMxVE5vNS8rbmFEZz09Cg=="
     }
   },
-  "version": "3.5.5",
-  "pub_date": "2026-11-03T19:10:35Z",
-  "notes": "See the GitHub release notes."
+  "version": "3.5.6"
 }
